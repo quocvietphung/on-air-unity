@@ -1,0 +1,4 @@
+ggml-base-q5_1.bin — OpenAI Whisper "base" (MIT licence), converted and quantised by the whisper.cpp project (MIT).
+Source: https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base-q5_1.bin
+Size 59,707,625 bytes, SHA-256 422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898 (matches the published checksum, 8 Dec 2026).
+Runs offline through whisper.unity 1.4.0 (MIT, https://github.com/Macoron/whisper.unity).

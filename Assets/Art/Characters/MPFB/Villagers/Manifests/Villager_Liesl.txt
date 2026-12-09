@@ -1,0 +1,8 @@
+braid01_diffuse.png
+brown_eye.png
+eyebrow010.png
+eyelashes02.png
+female_casualsuit01_diffuse.png
+female_casualsuit01_normal.png
+shoes02_diffuse.png
+young_lightskinned_female_diffuse2.png

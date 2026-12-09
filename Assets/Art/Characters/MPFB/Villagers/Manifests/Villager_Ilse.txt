@@ -1,0 +1,8 @@
+bob02_diffuse.png
+brown_eye.png
+eyebrow002.png
+eyelashes01.png
+female_elegantsuit01_diffuse.png
+female_elegantsuit01_normal.png
+old_lightskinned_female_diffuse.png
+shoes03_diffuse.png

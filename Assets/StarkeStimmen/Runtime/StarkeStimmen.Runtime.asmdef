@@ -1,0 +1,19 @@
+{
+    "name": "StarkeStimmen.Runtime",
+    "rootNamespace": "StarkeStimmen",
+    "references": [
+        "StarkeStimmen.Core",
+        "Unity.InputSystem",
+        "UnityEngine.UI",
+        "com.whisper.unity"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

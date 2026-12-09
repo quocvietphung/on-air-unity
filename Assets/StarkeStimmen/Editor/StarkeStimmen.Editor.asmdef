@@ -1,0 +1,22 @@
+{
+    "name": "StarkeStimmen.Editor",
+    "rootNamespace": "StarkeStimmen.EditorTools",
+    "references": [
+        "StarkeStimmen.Core",
+        "StarkeStimmen.Runtime",
+        "Unity.InputSystem",
+        "UnityEngine.UI",
+        "com.whisper.unity"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

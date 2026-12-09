@@ -1,0 +1,9 @@
+brown_eye.png
+eyebrow001.png
+eyelashes01.png
+male_casualsuit03_diffuse.png
+male_casualsuit03_normal.png
+shoes01_diffuse.png
+shoes01_normal.png
+short02_diffuse.png
+young_lightskinned_male_diffuse.png
