@@ -5,10 +5,13 @@ asks its own questions in German, and a local AI model writes the follow-up ques
 or speak them: speech is turned into text offline on your computer. At the end, the show gives you feedback that
 quotes your own words.
 
-[![Walkthrough of On Air (click for the MP4)](docs/walkthrough.gif)](docs/walkthrough.mp4)
+[![A short clip of On Air (click for the full MP4)](docs/walkthrough.gif)](docs/walkthrough.mp4)
 
-*Walkthrough of every screen, made from in-engine renders of the game (`tools/make-walkthrough.sh`).
-[Watch it as MP4](docs/walkthrough.mp4).*
+*A recording of a real playthrough in Play mode, 1600×900, no sound. The clip above is 20 seconds of it;
+[the full 111-second MP4](docs/walkthrough.mp4) runs from the title screen through the interview, the audience
+questions and the incident to the feedback. The host's follow-ups come from the local AI model. The player is
+scripted: it types the answers, and one answer goes through the microphone picture with a simulated voice level,
+because nobody is speaking during the recording.*
 
 I built this as a Unity showcase: a complete, playable slice with a code-built set, characters, UI, game logic with
 tests, a local AI model, speech output and speech input.
@@ -75,8 +78,8 @@ Unity -batchmode -projectPath . -executeMethod StarkeStimmen.EditorTools.StudioC
 # Check offline German recognition with a macOS voice as the speaker
 Unity -batchmode -projectPath . -executeMethod StarkeStimmen.EditorTools.SpeechCheck.Run -quit
 
-# Rebuild the walkthrough video (needs ffmpeg)
-tools/make-walkthrough.sh
+# Record a new walkthrough video (opens the editor with a window, needs ffmpeg and, for AI follow-ups, Ollama)
+tools/record-walkthrough.sh
 ```
 
 ## Project layout
@@ -85,12 +88,12 @@ tools/make-walkthrough.sh
 Assets/StarkeStimmen/
   Core/       show logic, content, scripted replies, feedback (no engine references)
   Runtime/    director and UI, AI client, voices, speech input, settings
-  Editor/     stage builder, desk microphone builder, capture and play tools, character import
+  Editor/     stage builder, desk microphone builder, capture, play and recording tools, character import
   Tests/      EditMode tests
 Assets/Art/   characters (MPFB) and textures (Poly Haven)
 Captures/     renders of every screen
 docs/         walkthrough video and GIF
-tools/        script that builds the walkthrough
+tools/        script that records and encodes the walkthrough
 ```
 
 ## Known limits
@@ -99,7 +102,7 @@ tools/        script that builds the walkthrough
   the text lands in the answer box for you to check.
 - The first AI reply after starting Ollama can take about a minute while the model loads. The game warms it up when
   a show starts, and falls back to scripted replies if the AI does not answer.
-- The walkthrough video is built from in-engine renders, not from a live screen recording.
+- The walkthrough video has no sound, and its microphone level is simulated (see above).
 - Read-aloud uses macOS voices and is unavailable on other systems.
 
 ## Credits and licences

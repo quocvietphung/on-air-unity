@@ -63,6 +63,7 @@ namespace StarkeStimmen
         [Tooltip("Desk microphone parented to the camera; rises into view while recording")]
         public Transform deskMic;
         public Renderer deskMicLed;
+        float previewSeconds;
         Vector3 deskMicRest;
         float deskMicShown;
         MaterialPropertyBlock ledBlock;
@@ -209,6 +210,12 @@ namespace StarkeStimmen
                 : "Whisper erkennt deine Antwort (offline) …" + Vi(" · Whisper đang nhận dạng (ngoại tuyến).");
         }
 
+        /// <summary>The answer box that the player types or speaks into (the walkthrough recorder fills it).</summary>
+        public InputField AnswerInput => input;
+
+        /// <summary>Puts a transcription into the answer box as if Whisper had just returned it (walkthrough recording).</summary>
+        public void PreviewTranscribed(string text) => OnTranscribed(text);
+
         void OnTranscribed(string text)
         {
             if (show == null || show.Phase != ShowPhase.Answer) return;
@@ -219,9 +226,10 @@ namespace StarkeStimmen
         }
 
         /// <summary>The Editor capture shows the recording picture without a real microphone (level 0..1; below 0 hides it).</summary>
-        public void PreviewMicrophone(float level)
+        public void PreviewMicrophone(float level, float seconds = 0f)
         {
             previewLevel = level;
+            previewSeconds = seconds;
             UpdateMicButton();
         }
 
@@ -230,7 +238,7 @@ namespace StarkeStimmen
             if (micButton == null) return;
             bool recording = (speech != null && speech.IsRecording) || previewLevel >= 0f;
             bool busy = speech != null && speech.Busy;
-            int secs = speech != null ? Mathf.FloorToInt(speech.RecordingSeconds) : 0;
+            int secs = previewLevel >= 0f ? Mathf.FloorToInt(previewSeconds) : speech != null ? Mathf.FloorToInt(speech.RecordingSeconds) : 0;
             micLabel.text = recording ? "■ Stopp " + secs / 60 + ":" + (secs % 60).ToString("00") : busy ? "… Whisper" : "● Sprechen";
             micButton.GetComponent<Image>().color = recording ? new Color(0.78f, 0.16f, 0.18f) : new Color(0.2f, 0.24f, 0.32f);
             micButton.interactable = show != null && show.Phase == ShowPhase.Answer && !busy;
@@ -244,7 +252,7 @@ namespace StarkeStimmen
             bool visible = (recording || busy) && show != null && screen == MenuScreen.Playing;
             float target = visible ? 1f : 0f;
             if (!Application.isPlaying || GameSettings.ReduceMotion) deskMicShown = target;
-            else deskMicShown = Mathf.MoveTowards(deskMicShown, target, Time.unscaledDeltaTime * 3.5f);
+            else deskMicShown = Mathf.MoveTowards(deskMicShown, target, Time.deltaTime * 3.5f);
             bool active = deskMicShown > 0.001f;
             if (deskMic.gameObject.activeSelf != active) deskMic.gameObject.SetActive(active);
             if (!active) return;
