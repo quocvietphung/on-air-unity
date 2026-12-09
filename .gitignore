@@ -32,7 +32,3 @@
 *.p12
 *.pfx
 *.mobileprovision
-.claude/settings.local.json
-.codex/
-.mcp.json
-/.utmp/
